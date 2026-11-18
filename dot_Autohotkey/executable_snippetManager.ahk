@@ -134,3 +134,38 @@ BuildPath(ItemID, TVObj) {
         FinalPath .= "\" Part
     return FinalPath
 }
+
+LoadConfig() {
+    global ExtraDirs, RootMap
+
+    ConfigPath := A_ScriptDir "\config.json"
+    if !FileExist(ConfigPath)
+        return
+
+    try {
+        raw := FileRead(ConfigPath)
+        cfg := jsongo.Load(raw)
+        if cfg.Has("extra_dirs") {
+            for entry in cfg["extra_dirs"] {
+                lbl  := entry["label"]
+                path := entry["path"]
+                ExtraDirs.Push(Map("label", lbl, "path", path))
+                RootMap[lbl] := path
+            }
+        }
+    }
+}
+
+SaveConfig() {
+    global ExtraDirs
+
+    dirs := []
+    for entry in ExtraDirs {
+        m := Map("label", entry["label"], "path", entry["path"])
+        dirs.Push(m)
+    }
+    cfg := Map("extra_dirs", dirs)
+
+    ConfigPath := A_ScriptDir "\config.json"
+    FileOpen(ConfigPath, "w").Write(jsongo.Dump(cfg))
+}

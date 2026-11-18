@@ -29,6 +29,11 @@ MyGui.SetFont("s10", "Segoe UI")
 TV := MyGui.Add("TreeView", "r20 w300")
 TV.OnEvent("Click", ProcessSelection)
 
+BtnAdd := MyGui.Add("Button", "w145 h24", "+")
+BtnAdd.OnEvent("Click", AddExtraDir)
+BtnRemove := MyGui.Add("Button", "x+5 w145 h24 yp", "−")
+BtnRemove.OnEvent("Click", RemoveExtraDir)
+
 ; Load config and build tree
 LoadConfig()
 RebuildTree()

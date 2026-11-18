@@ -48,8 +48,11 @@ MyGui.OnEvent("Escape", (*) => MyGui.Hide())
 OnMessage(0x0006, WM_ACTIVATE)
 
 WM_ACTIVATE(wParam, lParam, msg, hwnd) {
-    ; If wParam is 0, the window is being deactivated
     if (wParam = 0 && hwnd = MyGui.Hwnd) {
+        MouseGetPos(&mx, &my)
+        MyGui.GetPos(&gx, &gy, &gw, &gh)
+        if (mx >= gx && mx <= gx + gw && my >= gy && my <= gy + gh)
+            return
         MyGui.Hide()
     }
 }

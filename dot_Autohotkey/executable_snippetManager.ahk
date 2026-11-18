@@ -29,28 +29,9 @@ MyGui.SetFont("s10", "Segoe UI")
 TV := MyGui.Add("TreeView", "r20 w300")
 TV.OnEvent("Click", ProcessSelection)
 
-; Build structure - add folders if they exist
-; Snippets section
-if DirExist(SnippetsGeneralFolder) {
-    GeneralSnippetsRoot := TV.Add("Snippets", 0, "Expand")
-    PopulateTreeView(SnippetsGeneralFolder, GeneralSnippetsRoot, TV)
-}
-
-if DirExist(SnippetsWorkFolder) {
-    WorkSnippetsRoot := TV.Add("Work Snippets", 0, "Expand")
-    PopulateTreeView(SnippetsWorkFolder, WorkSnippetsRoot, TV)
-}
-
-; Hotstrings section
-if DirExist(HotstringsGeneralFolder) {
-    GeneralHotRoot := TV.Add("Hotstrings", 0, "Expand")
-    PopulateTreeView(HotstringsGeneralFolder, GeneralHotRoot, TV)
-}
-
-if DirExist(HotstringsWorkFolder) {
-    WorkHotRoot := TV.Add("Work Hotstrings", 0, "Expand")
-    PopulateTreeView(HotstringsWorkFolder, WorkHotRoot, TV)
-}
+; Load config and build tree
+LoadConfig()
+RebuildTree()
 
 ; Handle Escape key
 MyGui.OnEvent("Escape", (*) => MyGui.Hide())
@@ -168,4 +149,36 @@ SaveConfig() {
 
     ConfigPath := A_ScriptDir "\config.json"
     FileOpen(ConfigPath, "w").Write(jsongo.Dump(cfg))
+}
+
+RebuildTree() {
+    global SnippetsGeneralFolder, SnippetsWorkFolder
+    global HotstringsGeneralFolder, HotstringsWorkFolder
+    global ExtraDirs
+
+    TV.Delete()
+
+    if DirExist(SnippetsGeneralFolder) {
+        r := TV.Add("Snippets", 0, "Expand")
+        PopulateTreeView(SnippetsGeneralFolder, r, TV)
+    }
+    if DirExist(SnippetsWorkFolder) {
+        r := TV.Add("Work Snippets", 0, "Expand")
+        PopulateTreeView(SnippetsWorkFolder, r, TV)
+    }
+    if DirExist(HotstringsGeneralFolder) {
+        r := TV.Add("Hotstrings", 0, "Expand")
+        PopulateTreeView(HotstringsGeneralFolder, r, TV)
+    }
+    if DirExist(HotstringsWorkFolder) {
+        r := TV.Add("Work Hotstrings", 0, "Expand")
+        PopulateTreeView(HotstringsWorkFolder, r, TV)
+    }
+
+    for entry in ExtraDirs {
+        if DirExist(entry["path"]) {
+            r := TV.Add(entry["label"], 0, "Expand")
+            PopulateTreeView(entry["path"], r, TV)
+        }
+    }
 }

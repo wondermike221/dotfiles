@@ -40,6 +40,7 @@ tests/
 
 # Planning/spec working notes — not deploy targets
 docs/
+quick-capture-brainstorm.md
 
 # userChrome deploy scripts — each only applies on its matching OS
 {{ if ne .chezmoi.os "darwin" }}

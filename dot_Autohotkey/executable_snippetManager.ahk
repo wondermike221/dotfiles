@@ -12,6 +12,13 @@ SnippetsWorkFolder := ".\snippets\work\"
 HotstringsGeneralFolder := ".\hotstrings\general\"
 HotstringsWorkFolder := ".\hotstrings\work\"
 
+RootMap := Map(
+    "Snippets",         SnippetsGeneralFolder,
+    "Work Snippets",    SnippetsWorkFolder,
+    "Hotstrings",       HotstringsGeneralFolder,
+    "Work Hotstrings",  HotstringsWorkFolder
+)
+
 ; --- SET YOUR SHORTCUT HERE ---
 SnippetHotkey := "#]"
 ; ------------------------------
@@ -90,8 +97,6 @@ PopulateTreeView(DirSource, ParentID, TVObj) {
 }
 
 ProcessSelection(GuiCtrl, *) {
-    global SnippetsGeneralFolder, SnippetsWorkFolder, HotstringsGeneralFolder, HotstringsWorkFolder
-
     SelectedID := GuiCtrl.GetSelection()
     if (SelectedID == 0)
         return
@@ -112,7 +117,7 @@ ProcessSelection(GuiCtrl, *) {
 }
 
 BuildPath(ItemID, TVObj) {
-    global SnippetsGeneralFolder, SnippetsWorkFolder, HotstringsGeneralFolder, HotstringsWorkFolder
+    global RootMap
 
     PathParts := []
     CurrentID := ItemID
@@ -122,19 +127,7 @@ BuildPath(ItemID, TVObj) {
     }
     RootName := PathParts.RemoveAt(1)
 
-    ; Determine base path based on root name
-    switch RootName {
-        case "Snippets":
-            BasePath := SnippetsGeneralFolder
-        case "Work Snippets":
-            BasePath := SnippetsWorkFolder
-        case "Hotstrings":
-            BasePath := HotstringsGeneralFolder
-        case "Work Hotstrings":
-            BasePath := HotstringsWorkFolder
-        default:
-            BasePath := ""
-    }
+    BasePath := RootMap.Has(RootName) ? RootMap[RootName] : ""
 
     FinalPath := BasePath
     for Part in PathParts

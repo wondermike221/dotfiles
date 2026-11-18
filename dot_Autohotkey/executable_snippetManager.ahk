@@ -187,3 +187,54 @@ RebuildTree() {
         }
     }
 }
+
+AddExtraDir(*) {
+    global ExtraDirs, RootMap
+
+    picked := DirSelect(, 3, "Select snippet directory")
+    if (picked = "")
+        return
+
+    defaultLabel := SubStr(picked, InStr(picked, "\",, -1) + 1)
+    result := InputBox("Enter a label for this directory:", "Add Directory", , defaultLabel)
+    if (result.Result = "Cancel" || result.Value = "")
+        return
+
+    lbl := result.Value
+    ExtraDirs.Push(Map("label", lbl, "path", picked))
+    RootMap[lbl] := picked
+    SaveConfig()
+    RebuildTree()
+}
+
+RemoveExtraDir(*) {
+    global ExtraDirs, RootMap
+
+    SelectedID := TV.GetSelection()
+    if (SelectedID = 0)
+        return
+
+    ; Walk up to root node
+    RootID := SelectedID
+    while TV.GetParent(RootID) != 0
+        RootID := TV.GetParent(RootID)
+
+    RootLabel := TV.GetText(RootID)
+
+    ; Find in ExtraDirs
+    idx := 0
+    for i, entry in ExtraDirs {
+        if (entry["label"] = RootLabel) {
+            idx := i
+            break
+        }
+    }
+
+    if (idx = 0)
+        return  ; Built-in root — no-op
+
+    ExtraDirs.RemoveAt(idx)
+    RootMap.Delete(RootLabel)
+    SaveConfig()
+    RebuildTree()
+}

@@ -1,6 +1,11 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 
+#Include <jsongo.v2>
+
+global ExtraDirs := []
+global RootMap := Map()
+
 ; --- Configuration ---
 SnippetsGeneralFolder := ".\snippets\general\"
 SnippetsWorkFolder := ".\snippets\work\"

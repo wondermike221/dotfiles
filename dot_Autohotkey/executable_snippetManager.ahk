@@ -26,7 +26,7 @@ SnippetHotkey := "#]"
 MyGui := Gui("+AlwaysOnTop -MaximizeBox", "Snippet Browser")
 MyGui.SetFont("s10", "Segoe UI")
 
-TV := MyGui.Add("TreeView", "r20 w300")
+TV := MyGui.Add("TreeView", "r12 w300")
 TV.OnEvent("Click", ProcessSelection)
 
 BtnAdd := MyGui.Add("Button", "w145 h24", "+")
@@ -82,12 +82,11 @@ PopulateTreeView(DirSource, ParentID, TVObj) {
     }
 }
 
-ProcessSelection(GuiCtrl, *) {
-    SelectedID := GuiCtrl.GetSelection()
-    if (SelectedID == 0)
+ProcessSelection(GuiCtrl, ItemID) {
+    if (ItemID = 0)
         return
 
-    FilePath := BuildPath(SelectedID, GuiCtrl)
+    FilePath := BuildPath(ItemID, GuiCtrl)
 
     if FileExist(FilePath) && !InStr(FileGetAttrib(FilePath), "D") {
         try {

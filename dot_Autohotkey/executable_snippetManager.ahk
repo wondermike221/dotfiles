@@ -134,8 +134,11 @@ LoadConfig() {
             for entry in cfg["extra_dirs"] {
                 lbl  := entry["label"]
                 path := entry["path"]
-                ExtraDirs.Push(Map("label", lbl, "path", path))
+                useHotstrings := entry.Has("hotstrings") ? entry["hotstrings"] : 0
+                ExtraDirs.Push(Map("label", lbl, "path", path, "hotstrings", useHotstrings))
                 RootMap[lbl] := path
+                if (useHotstrings)
+                    RegisterHotstrings(path)
             }
         }
     }
@@ -146,7 +149,8 @@ SaveConfig() {
 
     dirs := []
     for entry in ExtraDirs {
-        m := Map("label", entry["label"], "path", entry["path"])
+        m := Map("label", entry["label"], "path", entry["path"],
+                 "hotstrings", entry.Has("hotstrings") ? entry["hotstrings"] : 0)
         dirs.Push(m)
     }
     cfg := Map("extra_dirs", dirs)
@@ -195,15 +199,54 @@ AddExtraDir(*) {
         return
 
     defaultLabel := SubStr(picked, InStr(picked, "\",, -1) + 1)
-    result := InputBox("Enter a label for this directory:", "Add Directory", , defaultLabel)
-    if (result.Result = "Cancel" || result.Value = "")
+    info := _ShowAddDirDialog(defaultLabel)
+    if (!info["ok"])
         return
 
-    lbl := result.Value
-    ExtraDirs.Push(Map("label", lbl, "path", picked))
+    lbl := info["label"]
+    useHotstrings := info["hotstrings"]
+    ExtraDirs.Push(Map("label", lbl, "path", picked, "hotstrings", useHotstrings))
     RootMap[lbl] := picked
+    if (useHotstrings)
+        RegisterHotstrings(picked)
     SaveConfig()
     RebuildTree()
+}
+
+_ShowAddDirDialog(defaultLabel) {
+    result := Map("label", "", "hotstrings", 0, "ok", false)
+
+    dlg := Gui("+AlwaysOnTop", "Add Directory")
+    dlg.SetFont("s10", "Segoe UI")
+    dlg.Add("Text", "xm", "Label:")
+    edit := dlg.Add("Edit", "xm w260", defaultLabel)
+    cb   := dlg.Add("Checkbox", "xm", "Register .txt files as hotstrings  (:T:]filename)")
+    dlg.Add("Button", "xm w80 Default", "OK").OnEvent("Click", OK_Click)
+    dlg.Add("Button", "x+8 w80", "Cancel").OnEvent("Click", (*) => dlg.Destroy())
+    dlg.OnEvent("Close", (*) => dlg.Destroy())
+
+    OK_Click(*) {
+        result["label"]      := edit.Value
+        result["hotstrings"] := cb.Value
+        result["ok"]         := (edit.Value != "")
+        dlg.Destroy()
+    }
+
+    hwnd := dlg.Hwnd
+    dlg.Show()
+    WinWaitClose("ahk_id " hwnd)
+    return result
+}
+
+RegisterHotstrings(dir) {
+    prefix := ":T:]"
+    Loop Files, dir "\*.txt", "R" {
+        if InStr(A_LoopFileFullPath, "\archive\")
+            continue
+        name    := StrReplace(A_LoopFileName, ".txt", "")
+        content := FileRead(A_LoopFileFullPath)
+        Hotstring(prefix name, content)
+    }
 }
 
 RemoveExtraDir(*) {

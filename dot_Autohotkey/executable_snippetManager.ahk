@@ -129,7 +129,7 @@ LoadConfig() {
 
     try {
         raw := FileRead(ConfigPath)
-        cfg := jsongo.Load(raw)
+        cfg := jsongo.Parse(raw)
         if cfg.Has("extra_dirs") {
             for entry in cfg["extra_dirs"] {
                 lbl  := entry["label"]
@@ -152,7 +152,7 @@ SaveConfig() {
     cfg := Map("extra_dirs", dirs)
 
     ConfigPath := A_ScriptDir "\config.json"
-    FileOpen(ConfigPath, "w").Write(jsongo.Dump(cfg))
+    FileOpen(ConfigPath, "w").Write(jsongo.Stringify(cfg))
 }
 
 RebuildTree() {

@@ -95,7 +95,7 @@ class Capture {
     }
 }
 
-; ── Hotkey (stub: direct to test register, no popup yet) ─────────────────
+; ── Hotkey ────────────────────────────────────────────────────────────────
 CapsLock & c:: {
     text := A_Clipboard
     if (Type(text) != "String" || Trim(text) = "") {
@@ -114,7 +114,69 @@ CapsLock & c:: {
         time:      A_Now,
         meta:      Map()
     }
-    Capture.Run("t", ctx)
+    _CapturePopup(ctx)
+}
+
+; ── Popup (UI_IMPL: ToolTip — replace this function body for a Gui-based v2) ──
+_CapturePopup(ctx) {
+    lines := ""
+    for key, reg in Capture._regs
+        lines .= "  " key "  " reg.name "`n"
+    lines .= "  Shift+<key>  force edit step`n"
+    lines .= "  Space  ad-hoc file`n"
+    lines .= "  +  new temp register`n"
+    lines .= "  /  open register's file`n"
+    lines .= "  Esc  cancel"
+
+    preview := SubStr(ctx.text, 1, 80) (StrLen(ctx.text) > 80 ? "…" : "")
+
+    MouseGetPos(&mx, &my)
+    ; UI_IMPL: swap ToolTip call below for Gui Show when upgrading to Gui popup
+    ToolTip("── Quick Capture ──`n" preview "`n`n" lines, mx + 15, my + 15)
+
+    ih := InputHook("L1 T5 B V")
+    ih.KeyOpt("{Esc}",   "SE")
+    ih.KeyOpt("{Space}", "SE")
+    ih.Start()
+    ih.Wait()
+    ToolTip()
+
+    key    := ih.Input
+    endKey := ih.EndKey
+
+    if ih.EndReason = "Timeout"
+        return
+    if endKey = "Escape" {
+        Capture._Toast("cancelled")
+        return
+    }
+    if endKey = "Space" {
+        _CaptureAdHoc(ctx)
+        return
+    }
+    if key = "+" {
+        _CaptureNewTempReg(ctx)
+        return
+    }
+    if key = "/" {
+        _CaptureOpenRegFile(ctx)
+        return
+    }
+
+    ; Lowercase = normal, UPPERCASE = force edit step
+    forceEdit := (key >= "A" && key <= "Z")
+    Capture.Run(StrLower(key), ctx, forceEdit)
+}
+
+; Stubs for popup actions — implemented in Task 7
+_CaptureAdHoc(ctx) {
+    Capture._Toast("Space: ad-hoc — coming in Task 7")
+}
+_CaptureNewTempReg(ctx) {
+    Capture._Toast("+: new temp reg — coming in Task 7")
+}
+_CaptureOpenRegFile(ctx) {
+    Capture._Toast("/: open file — coming in Task 7")
 }
 
 ; ── Helpers ───────────────────────────────────────────────────────────────

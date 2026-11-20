@@ -164,7 +164,7 @@ _CapturePopup(ctx) {
     }
 
     ; Lowercase = normal, UPPERCASE = force edit step
-    forceEdit := (key >= "A" && key <= "Z")
+    forceEdit := (Ord(key) >= Ord("A") && Ord(key) <= Ord("Z"))
     Capture.Run(StrLower(key), ctx, forceEdit)
 }
 

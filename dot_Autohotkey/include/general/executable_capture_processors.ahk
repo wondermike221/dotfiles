@@ -79,3 +79,36 @@ Proc_Prefix(str) {
 Proc_Suffix(str) {
     return (ctx) => (ctx.text := ctx.text str, ctx)
 }
+
+; mode: "replace" — response replaces ctx.text
+;       "append"  — response appended below ctx.text
+;       "log"     — response stored in ctx.meta["http_response"], ctx.text unchanged
+; onError: "fail" (default) — pipeline aborts; "continue" — ctx.text kept unchanged
+Proc_HttpPost(url, mode := "replace", onError := "fail") {
+    return (ctx) => _ProcHttpPostDo(ctx, url, mode, onError)
+}
+
+_ProcHttpPostDo(ctx, url, mode, onError) {
+    try {
+        whr := ComObject("WinHttp.WinHttpRequest.5.1")
+        whr.Open("POST", url, false)
+        whr.SetRequestHeader("Content-Type", "text/plain; charset=utf-8")
+        whr.SetTimeouts(0, 5000, 5000, 5000)
+        whr.Send(ctx.text)
+        status := whr.Status
+        if status < 200 || status >= 300
+            throw Error("HTTP " status)
+        resp := whr.ResponseText
+        if mode = "replace"
+            ctx.text := resp
+        else if mode = "append"
+            ctx.text := ctx.text "`n" resp
+        else if mode = "log"
+            ctx.meta["http_response"] := resp
+        return ctx
+    } catch as err {
+        if onError = "continue"
+            return ctx
+        return false
+    }
+}

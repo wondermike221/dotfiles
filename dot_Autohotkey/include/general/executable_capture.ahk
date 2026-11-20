@@ -65,7 +65,7 @@ class Capture {
             DirCreate(dir)
         existing := ""
         try existing := FileRead(file, "UTF-8")
-        prefix := (existing != "" && SubStr(existing, -1) != "`n") ? "`n" : ""
+        prefix := (existing != "" && SubStr(existing, StrLen(existing), 1) != "`n") ? "`n" : ""
         FileAppend(prefix ctx.formatted "`n", file, "UTF-8")
     }
 
@@ -99,8 +99,7 @@ class Capture {
 CapsLock & c:: {
     text := A_Clipboard
     if (Type(text) != "String" || Trim(text) = "") {
-        ToolTip("nothing to capture")
-        SetTimer(() => ToolTip(), -1500)
+        Capture._Toast("nothing to capture")
         return
     }
     activeTitle := "", activeExe := ""

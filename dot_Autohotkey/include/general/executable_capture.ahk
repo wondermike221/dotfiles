@@ -168,15 +168,63 @@ _CapturePopup(ctx) {
     Capture.Run(StrLower(key), ctx, forceEdit)
 }
 
-; Stubs for popup actions — implemented in Task 7
 _CaptureAdHoc(ctx) {
-    Capture._Toast("Space: ad-hoc — coming in Task 7")
+    file := FileSelect(, , "Quick Capture — choose target", "All files (*.*)")
+    if file = ""
+        return
+    ctx.reg       := { name: "ad-hoc", file: file, format: "{text}" }
+    ctx.formatted := ctx.text
+    try {
+        Capture.AppendToFile(ctx)
+        Capture._Toast("✓ → " file)
+    } catch as err {
+        Capture._LogFailure(ctx, err)
+        Capture._Toast("✗ failed — see failed.log")
+    }
 }
+
 _CaptureNewTempReg(ctx) {
-    Capture._Toast("+: new temp reg — coming in Task 7")
+    ib := InputBox("Register key (single letter):", "New Temp Register",, "")
+    if ib.Result = "Cancel" || StrLen(Trim(ib.Value)) != 1
+        return
+    key := StrLower(Trim(ib.Value))
+
+    ib2 := InputBox("Register name:", "New Temp Register",, "")
+    if ib2.Result = "Cancel" || Trim(ib2.Value) = ""
+        return
+    name := Trim(ib2.Value)
+
+    file := FileSelect(, , "Target file for register '" key "'", "All files (*.*)")
+    if file = ""
+        return
+
+    reg := { name: name, file: file, format: "{text}", pre: [], post: [] }
+    Capture.Register(key, reg)
+    _CaptureWriteTempReg(key, reg)
+    Capture._Toast("register '" key "' created")
+    Capture.Run(key, ctx)
 }
+
+_CaptureWriteTempReg(key, reg) {
+    DirCreate(Capture._tempDir)
+    IniWrite(reg.name,   Capture._tempRegsPath, key, "name")
+    IniWrite(reg.file,   Capture._tempRegsPath, key, "file")
+    IniWrite(reg.format, Capture._tempRegsPath, key, "format")
+}
+
 _CaptureOpenRegFile(ctx) {
-    Capture._Toast("/: open file — coming in Task 7")
+    ToolTip("open which register? (key)")
+    ih2 := InputHook("L1 T5")
+    ih2.KeyOpt("{Esc}", "SE")
+    ih2.Start()
+    ih2.Wait()
+    ToolTip()
+    key := StrLower(ih2.Input)
+    if !Capture._regs.Has(key) {
+        Capture._Toast("no register '" key "'")
+        return
+    }
+    Run("explorer.exe `"" Capture._regs[key].file "`"")
 }
 
 ; ── Helpers ───────────────────────────────────────────────────────────────

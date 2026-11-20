@@ -1,12 +1,147 @@
-; Quick Capture — core (stub)
+; Quick Capture — core
+; Auto-included by main.ahk include/general/*.ahk glob.
+
 class Capture {
     static _regs         := Map()
     static _tempDir      := A_AppData "\quick-capture"
     static _tempRegsPath := A_AppData "\quick-capture\temp_registers.ini"
     static _failedLog    := A_AppData "\quick-capture\failed.log"
+
+    static Register(key, reg) {
+        if !reg.HasProp("format") || reg.format = ""
+            reg.format := "{text}"
+        if !reg.HasProp("pre")
+            reg.pre := []
+        if !reg.HasProp("post")
+            reg.post := []
+        this._regs[StrLower(key)] := reg
+    }
+
+    static Run(key, ctx, forceEdit := false) {
+        key := StrLower(key)
+        if !this._regs.Has(key) {
+            this._Toast("no register '" key "'")
+            return false
+        }
+        ctx.reg := this._regs[key]
+        try {
+            ok := this._Pipeline(ctx, forceEdit)
+            this._Toast(ok ? "✓ " key " → " ctx.reg.name : "cancelled")
+            return ok
+        } catch as err {
+            this._LogFailure(ctx, err)
+            this._Toast("✗ failed — see failed.log")
+            return false
+        }
+    }
+
+    static _Pipeline(ctx, forceEdit) {
+        reg := ctx.reg
+        pre := reg.pre.Clone()
+        if forceEdit && !_CaptureArrayContains(pre, Proc_Edit)
+            pre.Push(Proc_Edit)
+
+        for fn in pre {
+            result := fn(ctx)
+            if result = false
+                return false
+        }
+
+        ctx.formatted := this._Format(reg.format, ctx)
+
+        sink := reg.HasProp("sink") ? reg.sink : ObjBindMethod(this, "AppendToFile")
+        sink(ctx)
+
+        for fn in reg.post
+            fn(ctx)
+
+        return true
+    }
+
+    static AppendToFile(ctx) {
+        file := ctx.reg.file
+        SplitPath(file,, &dir)
+        if dir != "" && !DirExist(dir)
+            DirCreate(dir)
+        existing := ""
+        try existing := FileRead(file, "UTF-8")
+        prefix := (existing != "" && SubStr(existing, -1) != "`n") ? "`n" : ""
+        FileAppend(prefix ctx.formatted "`n", file, "UTF-8")
+    }
+
+    static _Format(template, ctx) {
+        t := template
+        t := StrReplace(t, "{text}",     ctx.text)
+        t := StrReplace(t, "{original}", ctx.original)
+        t := StrReplace(t, "{date}",     FormatTime(ctx.time, "yyyy-MM-dd"))
+        t := StrReplace(t, "{time}",     FormatTime(ctx.time, "HH:mm"))
+        t := StrReplace(t, "{title}",    ctx.source.title)
+        t := StrReplace(t, "{exe}",      ctx.source.exe)
+        return t
+    }
+
+    static _LogFailure(ctx, err) {
+        DirCreate(this._tempDir)
+        FileAppend(
+            "[" FormatTime(, "yyyy-MM-dd HH:mm:ss") "] "
+                err.Message "`noriginal: " SubStr(ctx.original, 1, 500) "`n---`n",
+            this._failedLog, "UTF-8"
+        )
+    }
+
+    static _Toast(msg) {
+        ToolTip(msg)
+        SetTimer(() => ToolTip(), -1500)
+    }
 }
 
+; ── Hotkey (stub: direct to test register, no popup yet) ─────────────────
 CapsLock & c:: {
-    ToolTip("Quick Capture — WIP")
-    SetTimer(() => ToolTip(), -1500)
+    text := A_Clipboard
+    if (Type(text) != "String" || Trim(text) = "") {
+        ToolTip("nothing to capture")
+        SetTimer(() => ToolTip(), -1500)
+        return
+    }
+    activeTitle := "", activeExe := ""
+    try activeTitle := WinGetTitle("A")
+    try activeExe   := WinGetProcessName("A")
+    ctx := {
+        text:      text,
+        original:  text,
+        formatted: "",
+        reg:       {},
+        source:    { title: activeTitle, exe: activeExe },
+        time:      A_Now,
+        meta:      Map()
+    }
+    Capture.Run("t", ctx)
+}
+
+; ── Helpers ───────────────────────────────────────────────────────────────
+_CaptureArrayContains(arr, val) {
+    for item in arr
+        if item = val
+            return true
+    return false
+}
+
+SetTimer(_CaptureLoadTempRegs, -100)
+
+_CaptureLoadTempRegs() {
+    if !FileExist(Capture._tempRegsPath)
+        return
+    try {
+        sections := IniRead(Capture._tempRegsPath)
+        loop parse sections, "`n", "`r" {
+            key := Trim(A_LoopField)
+            if key = ""
+                continue
+            name   := IniRead(Capture._tempRegsPath, key, "name",   "")
+            file   := IniRead(Capture._tempRegsPath, key, "file",   "")
+            format := IniRead(Capture._tempRegsPath, key, "format", "{text}")
+            if file != ""
+                Capture.Register(key, { name: name, file: file, format: format, pre: [], post: [] })
+        }
+    }
 }

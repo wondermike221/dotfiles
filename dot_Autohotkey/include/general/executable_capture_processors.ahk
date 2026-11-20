@@ -33,6 +33,7 @@ _ProcEditShow(initialText) {
     g.Add("Button", "w80 x+4", "Cancel (Esc)").OnEvent("Click", cancel)
     g.OnEvent("Escape", (*) => g.Destroy())
     g.OnEvent("Close",  cancel)
+    g.OnEvent("Close",  (*) => (HotIfWinActive("ahk_id " hwnd), Hotkey("^Enter", "Off"), HotIfWinActive()))
 
     HotIfWinActive("ahk_id " hwnd)
     Hotkey("^Enter", accept, "On")
@@ -40,10 +41,6 @@ _ProcEditShow(initialText) {
 
     g.Show()
     WinWaitClose("ahk_id " hwnd)
-
-    HotIfWinActive("ahk_id " hwnd)
-    Hotkey("^Enter", "Off")
-    HotIfWinActive()
 
     return accepted ? savedText : false
 }
@@ -69,7 +66,7 @@ _StripBrowserSuffix(title) {
         " – Mozilla Firefox", " - LibreWolf", " - Brave",
         " - Thorium", " - Zen Browser", " - Opera", " - Safari"
     ] {
-        if SubStr(title, 1 - StrLen(s)) = s
+        if SubStr(title, StrLen(title) - StrLen(s) + 1) = s
             return Trim(SubStr(title, 1, StrLen(title) - StrLen(s)))
     }
     return title

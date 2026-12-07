@@ -25,7 +25,7 @@ return
 ; ───────────────────────── GUI ─────────────────────────
 BuildGui() {
     global ui, ctrls, statusCtl
-    ui := Gui("+MinimizeBox", "Valheim AFK")
+    ui := Gui("+MinimizeBox +AlwaysOnTop", "Valheim AFK")
     ui.SetFont("s9", "Segoe UI")
     AddHeader("Run")
     AddRow("Hold shift (ms)", "runHoldMs")

@@ -6,7 +6,7 @@ Va_DefaultCfg() {
         "runHoldMs", 6000, "runRestMs", 10000,
         "jumpCount", 6, "jumpSpacingMs", 700, "jumpRestMs", 8000,
         "eatEnabled", 0, "eatKey", "8", "eatIntervalMin", 18, "eatPauseMs", 1500,
-        "afkLimitMin", 60, "quitToDesktop", 0,
+        "afkLimitMin", 60, "quitToDesktop", 0, "bgMode", 0,
         "logoutX", 50, "logoutY", 62,
         "confirmX", 45, "confirmY", 53,
         "quitX", 50, "quitY", 75,

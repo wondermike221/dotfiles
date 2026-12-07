@@ -27,6 +27,7 @@ BuildGui() {
     global ui, ctrls, statusCtl
     ui := Gui("+MinimizeBox +AlwaysOnTop", "Valheim AFK")
     ui.SetFont("s9", "Segoe UI")
+    AddCheck("Background mode (experimental, no focus needed)", "bgMode")
     AddHeader("Run")
     AddRow("Hold shift (ms)", "runHoldMs")
     AddRow("Rest (ms)", "runRestMs")
@@ -144,17 +145,28 @@ StopAll(*) {
     SetStatus("Idle")
 }
 
+; Send keys to Valheim: focused SendEvent, or ControlSend when bgMode is on.
+Snd(keys) {
+    global cfg
+    if cfg["bgMode"] {
+        if WinExist(WIN)
+            try ControlSend(keys, , WIN)
+    } else {
+        SendEvent(keys)
+    }
+}
+
 ReleaseKeys() {
-    try SendEvent("{LShift up}")
+    try Snd("{LShift up}")
 }
 
 DoEnter(action) {
     global cfg
     switch action {
-        case "shiftDown": SendEvent("{LShift down}")
-        case "shiftUp":   SendEvent("{LShift up}")
-        case "jump":      SendEvent("{Space}")
-        case "eat":       SendEvent("{" cfg["eatKey"] "}")
+        case "shiftDown": Snd("{LShift down}")
+        case "shiftUp":   Snd("{LShift up}")
+        case "jump":      Snd("{Space}")
+        case "eat":       Snd("{" cfg["eatKey"] "}")
     }
 }
 
@@ -171,7 +183,7 @@ Tick() {
         LeaveGame()
         return
     }
-    if !WinActive(WIN) {
+    if !cfg["bgMode"] && !WinActive(WIN) {
         ReleaseKeys()
         S["phaseEnd"] += dt          ; freeze phase clock while unfocused
         SetStatus("Paused: Valheim not focused | AFK left " Va_FormatMs(limit - elapsed))

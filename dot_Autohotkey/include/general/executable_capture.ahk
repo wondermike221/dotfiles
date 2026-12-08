@@ -134,7 +134,7 @@ _CapturePopup(ctx) {
     ; UI_IMPL: swap ToolTip call below for Gui Show when upgrading to Gui popup
     ToolTip("── Quick Capture ──`n" preview "`n`n" lines, mx + 15, my + 15)
 
-    ih := InputHook("L1 T5 B V")
+    ih := InputHook("L1 T5 B")
     ih.KeyOpt("{Esc}",   "SE")
     ih.KeyOpt("{Space}", "SE")
     ih.Start()

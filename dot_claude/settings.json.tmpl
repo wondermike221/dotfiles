@@ -74,11 +74,15 @@
     "claude-opus-4-8",
     "claude-opus-5"
   ],
-  "tui": "fullscreen",
+  "tui": "fullscreen"
+  {{- if eq .chezmoi.os "windows" -}}
+  ,
   "statusLine": {
     "type": "command",
     "command": "pwsh -NoProfile -File \"C:\\Users\\mhixon\\.claude\\statusline.ps1\""
   }
+  {{- end -}}
+  {{/* TODO: no statusLine on darwin/linux yet — build a POSIX equivalent of statusline.ps1 */}}
 }
 {{- else -}}
 {

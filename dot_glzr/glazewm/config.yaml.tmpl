@@ -5,7 +5,7 @@ general:
   # script or launching another application.
   # Example: The below command launches Zebar.
   # glazetiler install: cargo install --git https://github.com/Dutch-Raptor/glazetiler.git
-  startup_commands: ["shell-exec zebar", "shell-exec glazetiler"]
+  startup_commands: ["shell-exec zebar", "shell-exec {{ .chezmoi.homeDir }}/.cargo/bin/glazetiler"]
 
   # How windows should be hidden when switching workspaces.                 ..
   # - 'cloak': Recommended. Hides windows with no animation.                ..
@@ -124,57 +124,18 @@ workspaces:
     bind_to_monitor: 0
 {{- end }}
   - name: "2"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "3"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "4"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "5"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "6"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "7"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "8"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "9"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "0"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: ";"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "obsidian"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "code"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
   - name: "spotify"
-{{- if $isMainPersonal }}
-    bind_to_monitor: 1
-{{- end }}
 
 window_rules:
   - commands: ["ignore"]

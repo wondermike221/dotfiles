@@ -22,7 +22,6 @@
 Documents/PowerShell
 OneDrive
 AppData
-.glzr
 .config/windows-terminal
 .winget-export.json
 setup.ps1

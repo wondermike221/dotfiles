@@ -1,0 +1,8 @@
+
+# Setting NodeJS Extra CA Path
+export NODE_EXTRA_CA_CERTS="/Library/Application Support/Netskope/STAgent/download/nscacert_combined.pem"
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+# Setting Python Requests Extra CA Path
+export REQUESTS_CA_BUNDLE="/Library/Application Support/Netskope/STAgent/download/nscacert_combined.pem"
+export PATH="{{ .chezmoi.homeDir }}/.local/bin:$PATH"

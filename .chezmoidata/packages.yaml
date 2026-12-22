@@ -122,6 +122,9 @@ brew:
     - jq
     - tlrc
     - chezmoi
+    - neovim
+    - uv
+    - rustup
 
   personal:
     - ffmpeg
@@ -133,6 +136,8 @@ brew:
     - gallery-dl
     - yt-dlp
     - make
+    - pnpm
+    - gemini-cli
 
   work: []
 
@@ -141,6 +146,16 @@ brew_cask:
   common:
     - cursor
     - bitwarden
+    - hammerspoon
+    - karabiner-elements
+    - glazewm
+    - glzr-io/tap/zebar # zebar lives in the glzr-io tap, not homebrew-cask core
+    - ghostty
+    - kitty
+    - leader-key
+    - thaw
+    - vorssaint
+    - wezterm
 
   personal:
     - firefox
@@ -191,6 +206,7 @@ cargo_git:
 
 # Language runtimes managed by mise.
 mise:
-  common: []
+  common:
+    - node
   personal: []
   work: []

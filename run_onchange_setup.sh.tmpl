@@ -23,6 +23,10 @@ fi
 
 #── packages ──────────────────────────────────────────────────────────────────
 
+# zebar ships from a third-party tap; brew now refuses untrusted taps outright.
+brew tap glzr-io/tap &>/dev/null
+brew trust --tap glzr-io/tap &>/dev/null || true
+
 echo "==> brew: managers"
 {{ range .brew.managers -}}
 brew_install "{{ . }}"

@@ -1,11 +1,11 @@
 {
 	"name": "Vimium C",
-	"@time": "7/16/2026, 3:37:29 PM",
-	"time": 1784237849588,
+	"@time": "12/22/2026, 10:40:05 AM",
+	"time": 1797961205739,
 	"environment": {
-		"extension": "2.12.2",
+		"extension": "2.13.1",
 		"platform": "win",
-		"chromium": 150
+		"chromium": 156
 	},
 	"allBrowserUrls": true,
 	"exclusionRules": [
@@ -31,14 +31,6 @@
 		},
 		{
 			"passKeys": "",
-			"pattern": ":https://www.merriam-webster.com/"
-		},
-		{
-			"passKeys": "",
-			"pattern": ":https://editor.graphite.rs/"
-		},
-		{
-			"passKeys": "",
 			"pattern": ":https://editor.graphite.rs/"
 		},
 		{
@@ -50,6 +42,8 @@
 	"keyMappings": [
 		"#!no-check",
 		"map Y copyWindowInfo type=\"window\" format=\"${url}\"",
+		"map gq LinkHints.activateWithQueue",
+		"map <a-q> visitPreviousTab",
 		"",
 		"# --- Obsidian Reading List Templates ---",
 		"# press 'o' then 'm' for a standard Markdown link list",

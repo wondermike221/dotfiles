@@ -165,6 +165,8 @@ window_rules:
       - window_title: { regex: "Window Spy" }
       #- window_class: { equals: 'Chrome_WidgetWin_1'}
       - window_title: { regex: "Bitwarden" }
+      # mpv: leave untiled and unmanaged.
+      - window_process: { equals: "mpv" }
 
   - commands: ["set-floating"]
     match:

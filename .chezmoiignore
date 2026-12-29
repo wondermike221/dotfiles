@@ -39,6 +39,7 @@ tests/
 
 # Planning/spec working notes — not deploy targets
 docs/
+claude-docs/
 quick-capture-brainstorm.md
 
 # userChrome deploy scripts — each only applies on its matching OS

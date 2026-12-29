@@ -1,0 +1,58 @@
+# Changes
+
+Newest first. Each entry has the date, the commit, what changed, and why.
+
+## 2026-12-29: documentation (this commit)
+
+- Added `claude-docs/` with an index, architecture, inventory, setup, work-vs-personal, tool docs, open questions, and a session log.
+- Added `claude-docs/` to `.chezmoiignore` so chezmoi does not deploy it.
+- Why: Michael wanted documentation to understand and reorganize the repo.
+
+## 2026-12-29: seek plugin (`a0ac7c2`)
+
+- Files: `dot_config/yazi/plugins/seek.yazi/main.lua`, `dot_config/yazi/keymap.toml.tmpl`.
+- `b` then a character jumps to the next name that starts with it. Capital letter goes backward. A toast shows the match count.
+- Why: Explorer-style type-to-seek in two keystrokes, on any sort order.
+
+## 2026-12-29: vthumb output in Yazi popups (`4708b36`)
+
+- Files: `dot_config/yazi/plugins/vthumb.yazi/main.lua`, `dot_config/yazi/keymap.toml.tmpl`, `dot_config/vthumb/vthumb.ps1`.
+- The `T` chords now call a Yazi plugin. Output shows in popups and toasts, not in the terminal.
+- Fixed: `script_path()` leaked the `gsub` count into the arguments, so the script ran with a wrong command.
+- The script now prints `unknown command '<x>'` for a bad command.
+
+## 2026-12-28: faster PowerShell startup (`e98d5dd`)
+
+- File: `.chezmoitemplates/Microsoft.PowerShell_profile.ps1.tmpl`.
+- Cached `mise` and `zoxide` init output, deferred mise until after the first prompt, limited the Vite Plus block to work.
+- Result: first prompt about 790 ms before, about 500 ms after.
+
+## 2026-12-28: work model IDs in a data file (`502eb16`)
+
+- Files: `.chezmoidata/claude.yaml` (new), `dot_claude/settings.json.tmpl`.
+- Work model IDs now come from one file. A model bump is a one-line edit.
+
+## 2026-12-28: CLAUDE.md rules (`24af70c`)
+
+- File: `dot_claude/CLAUDE.md.tmpl`.
+- Added the ASD-STE100 (80%) writing style rule and the `claude-docs/` documentation and session-log rules.
+
+## 2026-12-28: settings.json template sync (`575abaa`)
+
+- File: `dot_claude/settings.json.tmpl`.
+- The personal branch now has `"model": "sonnet"` and the `mattpocock-skills` plugin, to match the live file.
+- Cause of the failed `chezmoi update`: the generated `chezmoi.toml` had no `isWork`. `chezmoi init` fixed it.
+
+## 2026-12-28: vthumb and package updates (`e6618e0`)
+
+- Files: `dot_config/vthumb/`, `dot_config/yazi/keymap.toml.tmpl`, `.chezmoidata/packages.yaml`, profile template.
+- New video thumbnail tool (`vthumb`), Yazi `T` chords, `vthumb` PowerShell function.
+- Added `MoritzBunkus.MKVToolNix` and `mpv-player.mpv` to `winget.personal`.
+- Machine change (not in git): installed winget mpv 0.42 and removed the Microsoft Store mpv 0.36.
+
+## Earlier work (from `git log`, before this log started)
+
+- `82ddd52` mpv min and max window size (`autofit`).
+- `31b69f2` mpv config (thin OSC, auto-loop) and GlazeWM ignores mpv.
+- `9df3d50`, `f1e06fb`, `2e91508` Valheim AFK tool (tray tool, always on top, experimental background mode).
+- Older: Quick Capture, userChrome management, GlazeWM session restore, Mac migration prep.

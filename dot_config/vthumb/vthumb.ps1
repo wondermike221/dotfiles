@@ -238,6 +238,10 @@ switch ($Command) {
     'frame' { Do-Frame (Resolve-Video) $Time }
     'set' { if (-not $Time) { Fail 'usage: vthumb set <file> <time>' }; Do-Set (Resolve-Video) (Parse-Time $Time[0]) }
     'pick' { Do-Pick (Resolve-Video) }
-    default { Get-Help $PSCommandPath | Out-String | Write-Host }
+    default {
+        if ($Command) { Write-Host "vthumb: unknown command '$Command'" -ForegroundColor Red }
+        Get-Help $PSCommandPath | Out-String | Write-Host
+        if ($Command) { exit 1 }
+    }
 }
 if ($Pause) { Read-Host 'Press Enter' | Out-Null }

@@ -1,30 +1,30 @@
 # Video thumbnail tools (vthumb), chord prefix T. Defaults are kept; these are prepended.
-# Script: ~/.config/vthumb/vthumb.ps1   Shell alias: vthumb
+# Plugin: ~/.config/yazi/plugins/vthumb.yazi   Script: ~/.config/vthumb/vthumb.ps1   Shell alias: vthumb
+# Output shows in Yazi popups/toasts. Windows only (the script needs pwsh + mpv).
 {{- if eq .chezmoi.os "windows" }}
-{{- $v := printf "%s/.config/vthumb/vthumb.ps1" (.chezmoi.homeDir | replace "\\" "/") }}
 
 [[mgr.prepend_keymap]]
 on   = [ "T", "t" ]
-run  = 'shell --block -- pwsh -NoProfile -File {{ $v }} pick %h -Pause'
+run  = "plugin vthumb pick"
 desc = "Video: pick thumbnail in mpv (q = use frame) -> NAME.thumb.EXT"
 
 [[mgr.prepend_keymap]]
 on   = [ "T", "r" ]
-run  = 'shell --block -- pwsh -NoProfile -File {{ $v }} pick %h -Replace -Pause'
+run  = "plugin vthumb pick-replace"
 desc = "Video: pick thumbnail in mpv, REPLACE original (asks first)"
 
 [[mgr.prepend_keymap]]
 on   = [ "T", "i" ]
-run  = 'shell --block -- pwsh -NoProfile -File {{ $v }} info %h -Pause'
+run  = "plugin vthumb info"
 desc = "Video: container / cover / tool check"
 
 [[mgr.prepend_keymap]]
 on   = [ "T", "c" ]
-run  = 'shell --block -- pwsh -NoProfile -File {{ $v }} cover %h -Pause'
+run  = "plugin vthumb cover"
 desc = "Video: show embedded cover"
 
 [[mgr.prepend_keymap]]
 on   = [ "T", "f" ]
-run  = 'shell --block -- pwsh -NoProfile -File {{ $v }} frame %h -Pause'
+run  = "plugin vthumb frame"
 desc = "Video: brightness at sample timestamps (find black frames)"
 {{- end }}

@@ -1,3 +1,10 @@
+# Explorer-style seek: b then a character jumps to the next name starting with it
+# (UPPERCASE letter = previous). Plugin: ~/.config/yazi/plugins/seek.yazi
+[[mgr.prepend_keymap]]
+on   = "b"
+run  = "plugin seek"
+desc = "Seek: jump to next name starting with the next key pressed (Shift = backward)"
+
 # Video thumbnail tools (vthumb), chord prefix T. Defaults are kept; these are prepended.
 # Plugin: ~/.config/yazi/plugins/vthumb.yazi   Script: ~/.config/vthumb/vthumb.ps1   Shell alias: vthumb
 # Output shows in Yazi popups/toasts. Windows only (the script needs pwsh + mpv).

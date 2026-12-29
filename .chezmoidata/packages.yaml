@@ -16,7 +16,7 @@ winget:
     - Nushell.Nushell
     - Starship.Starship
     - Helix.Helix
-    - JesseDuffield.lazygit
+    #    - JesseDuffield.lazygit
     - sxyazi.yazi
     - ajeetdsouza.zoxide
     - BurntSushi.ripgrep.MSVC
@@ -26,16 +26,16 @@ winget:
     - jqlang.jq
     - tldr-pages.tlrc
     - twpayne.chezmoi
-    - Bitwarden.CLI
+    #    - Bitwarden.CLI
     - Microsoft.WindowsTerminal
-    - Anysphere.Cursor
 
   personal:
     # Browsers
-    - Ablaze.Floorp
+    #    - Ablaze.Floorp
     - Mozilla.Firefox
     - Google.Chrome
     - Brave.Brave
+    - LibreWolf.LibreWolf
     # Communication
     - Discord.Discord
     - Telegram.TelegramDesktop
@@ -48,7 +48,7 @@ winget:
     - GIMP.GIMP.3
     - Gyan.FFmpeg
     - mpv-player.mpv
-    - MoritzBunkus.MKVToolNix   # mkvpropedit: in-place MKV cover edits (vthumb)
+    - MoritzBunkus.MKVToolNix # mkvpropedit: in-place MKV cover edits (vthumb)
     - ImageMagick.ImageMagick
     - YACReader.YACReader
     - mikf.gallery-dl
@@ -59,18 +59,17 @@ winget:
     # Dev
     - GoLang.Go
     - Python.Python.3.12
-    - DenoLand.Deno
     - LLVM.LLVM
     - GnuWin32.Make
     - zig.zig
     - uutils.coreutils
-    - Azul.Zulu.17.JRE
+    #    - Azul.Zulu.17.JRE
     - MSYS2.MSYS2
     - Canonical.Ubuntu
     - Docker.DockerDesktop
     - Docker.DockerCLI
     - VSCodium.VSCodium
-    - DevToys-app.DevToys
+    #    - DevToys-app.DevToys
     # Desktop / window management
     - glzr-io.glazewm
     - Flow-Launcher.Flow-Launcher
@@ -81,7 +80,8 @@ winget:
     - QL-Win.QuickLook
     - ShareX.ShareX
     # File management
-    - FilesCommunity.Files
+    #    - FilesCommunity.Files
+    #    - https://github.com/Koimsurai/Arke #When it's available via winget
     - WinDirStat.WinDirStat
     - RevoUninstaller.RevoUninstaller
     # Misc
@@ -89,14 +89,13 @@ winget:
     - DEVCOM.JetBrainsMonoNerdFont
     - ElementLabs.LMStudio
     - PrivateInternetAccess.PrivateInternetAccess
-    - zkSNACKs.WasabiWallet
     - Corsair.iCUE.3
     - Nvidia.PhysX
-    - 7zip.7zip
-    - KDE.KDEConnect
+    #    - 7zip.7zip
+    - M2Team.NanaZip
+    #    - KDE.KDEConnect
     - NirSoft.BlueScreenView
     - Microsoft.OneDrive
-    - PDFLabs.PDFtk.Server
 
   work:
     # Work-only Windows packages. Populate from work machine.

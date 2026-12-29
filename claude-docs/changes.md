@@ -2,7 +2,20 @@
 
 Newest first. Each entry has the date, the commit, what changed, and why.
 
-## 2026-12-29: documentation (this commit)
+## 2026-12-29: work models updated to 5.5 (claude.yaml)
+
+- File: `.chezmoidata/claude.yaml`.
+- Work default is now `claude-sonnet-5-5`. Extra allowed model is `claude-opus-5-5`.
+- Why: Work now allows the 5.5 models. This was the one-line edit the data file was made for.
+
+## 2026-12-29: package list edits (packages.yaml)
+
+- File: `.chezmoidata/packages.yaml`. Edited by hand by Michael.
+- Added `LibreWolf.LibreWolf` and `M2Team.NanaZip`. Removed `Anysphere.Cursor`, `DenoLand.Deno`, `zkSNACKs.WasabiWallet`, `PDFLabs.PDFtk.Server`.
+- Commented out (kept as notes): lazygit, Bitwarden CLI, Floorp, Zulu JRE, DevToys, Files, 7zip, KDE Connect.
+- Why: trim the list to what Michael uses.
+
+## 2026-12-29: documentation (`eb476b8`)
 
 - Added `claude-docs/` with an index, architecture, inventory, setup, work-vs-personal, tool docs, open questions, and a session log.
 - Added `claude-docs/` to `.chezmoiignore` so chezmoi does not deploy it.

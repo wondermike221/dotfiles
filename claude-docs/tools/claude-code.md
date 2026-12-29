@@ -29,11 +29,9 @@ Edit `.chezmoidata/claude.yaml`:
 
 ```yaml
 claudeWork:
-  sonnet: claude-sonnet-5
+  sonnet: claude-sonnet-5-5
   extraModels:
-    - claude-opus-4-8[1m]
-    - claude-opus-4-8
-    - claude-opus-5
+    - claude-opus-5-5
 ```
 
 Then run `chezmoi apply`. The template fills `model`, `ANTHROPIC_MODEL`, `CLAUDE_CODE_SUBAGENT_MODEL`, `ANTHROPIC_SMALL_FAST_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`, and `availableModels` (the `[1m]` Sonnet entry is added automatically).

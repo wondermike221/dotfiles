@@ -18,15 +18,15 @@ Function l {eza -lh}
 Function la {eza -alh}
 Function lt {eza --tree --git-ignore}
 
-# Define the path to your Vite Plus script
+{{ if .isWork -}}
+# Vite Plus (work machine only)
 $VitePlusScript = "C:\Users\mhixon\AppData\Roaming\vite-plus\env.ps1"
-
-# Only run the script if it exists at the specified path
 if (Test-Path $VitePlusScript) {
     . $VitePlusScript
 } else {
     Write-Warning "Vite Plus script not found at '$VitePlusScript'. Skipping initialization."
 }
+{{- end }}
 
 Function wua {
   winget update --all --include-unknown --accept-source-agreements --accept-package-agreements
@@ -79,14 +79,44 @@ function Sync-WinGetLinks {
 
 function gh-create { $ErrorActionPreference="Stop"; gh repo create --private --source=. --remote=origin; git push -u --all; gh browse }
 
-mise activate pwsh | Out-String | Invoke-Expression
+# Startup speed: cache slow "tool init" output in a file and dot-source it.
+# Rebuilt when the tool's exe is newer than the cache, or the cache is over 7 days old.
+# Delete ~/.cache/pwsh to force a rebuild. Must be dot-sourced at top level (not in a function).
+function Get-InitCachePath {
+    param([string]$Name, [string]$Exe, [scriptblock]$Generate)
+    $cmd = Get-Command $Exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $cmd) { return $null }
+    $file = Join-Path $env:USERPROFILE ".cache\pwsh\$Name.ps1"
+    $item = Get-Item -LiteralPath $file -ErrorAction SilentlyContinue
+    if (-not $item -or $item.LastWriteTime -lt (Get-Item $cmd.Source).LastWriteTime -or $item.LastWriteTime -lt (Get-Date).AddDays(-7)) {
+        New-Item -ItemType Directory -Force -Path (Split-Path $file) | Out-Null
+        (& $Generate | Out-String) | Set-Content -LiteralPath $file -Encoding utf8
+    }
+    $file
+}
+
+# mise is slow to load (~200 ms), so load it right after the first prompt is shown.
+# Set $env:PROFILE_DEFER_MISE = 0 to load it immediately instead.
+if ($env:PROFILE_DEFER_MISE -eq '0') {
+    $__init = Get-InitCachePath mise mise { mise activate pwsh }
+    if ($__init) { . $__init }
+} else {
+    # The loader is created here (global scope) so its definitions land in the global session.
+    $global:__LoadMise = {
+        $f = Get-InitCachePath mise mise { mise activate pwsh }
+        if ($f) { . $f }
+    }
+    $null = Register-EngineEvent -SourceIdentifier PowerShell.OnIdle -MaxTriggerCount 1 -Action { . $global:__LoadMise }
+}
 
 # Start Starship
 # Invoke-Expression (&starship init powershell)
 #$ENV:STARSHIP_CONFIG = "$HOME\Documents\starship.toml"
 
 # Start zoxide
-Invoke-Expression (& { (zoxide init powershell --cmd cd | Out-String) })
+$__init = Get-InitCachePath zoxide zoxide { zoxide init powershell --cmd cd }
+if ($__init) { . $__init }
+Remove-Variable __init
 
 # Dynamic tab title: show current directory name
 function prompt {

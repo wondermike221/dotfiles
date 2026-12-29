@@ -47,6 +47,8 @@ winget:
     - OBSProject.OBSStudio
     - GIMP.GIMP.3
     - Gyan.FFmpeg
+    - mpv-player.mpv
+    - MoritzBunkus.MKVToolNix   # mkvpropedit: in-place MKV cover edits (vthumb)
     - ImageMagick.ImageMagick
     - YACReader.YACReader
     - mikf.gallery-dl

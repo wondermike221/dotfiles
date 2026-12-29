@@ -1,0 +1,30 @@
+# Video thumbnail tools (vthumb), chord prefix T. Defaults are kept; these are prepended.
+# Script: ~/.config/vthumb/vthumb.ps1   Shell alias: vthumb
+{{- if eq .chezmoi.os "windows" }}
+{{- $v := printf "%s/.config/vthumb/vthumb.ps1" (.chezmoi.homeDir | replace "\\" "/") }}
+
+[[mgr.prepend_keymap]]
+on   = [ "T", "t" ]
+run  = 'shell --block -- pwsh -NoProfile -File {{ $v }} pick %h -Pause'
+desc = "Video: pick thumbnail in mpv (q = use frame) -> NAME.thumb.EXT"
+
+[[mgr.prepend_keymap]]
+on   = [ "T", "r" ]
+run  = 'shell --block -- pwsh -NoProfile -File {{ $v }} pick %h -Replace -Pause'
+desc = "Video: pick thumbnail in mpv, REPLACE original (asks first)"
+
+[[mgr.prepend_keymap]]
+on   = [ "T", "i" ]
+run  = 'shell --block -- pwsh -NoProfile -File {{ $v }} info %h -Pause'
+desc = "Video: container / cover / tool check"
+
+[[mgr.prepend_keymap]]
+on   = [ "T", "c" ]
+run  = 'shell --block -- pwsh -NoProfile -File {{ $v }} cover %h -Pause'
+desc = "Video: show embedded cover"
+
+[[mgr.prepend_keymap]]
+on   = [ "T", "f" ]
+run  = 'shell --block -- pwsh -NoProfile -File {{ $v }} frame %h -Pause'
+desc = "Video: brightness at sample timestamps (find black frames)"
+{{- end }}

@@ -138,6 +138,9 @@ function y {
     [Console]::Write("`e[?1049l")
 }
 
+# Video thumbnail tool: vthumb info|cover|frame|set|pick <file> ... (see Get-Help vthumb)
+function vthumb { & "$env:USERPROFILE\.config\vthumb\vthumb.ps1" @args }
+
 function Set-Clip-From-File {
   param (
     [Parameter(Mandatory=$true)]

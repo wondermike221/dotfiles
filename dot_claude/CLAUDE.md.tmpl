@@ -12,3 +12,49 @@ When the user types `/read-later`, invoke the Skill tool with `skill: "read-late
 {{ end -}}
 {{- /* # Use Fable 5 to plan this task but use sonnet sub-agents for the implementation */ -}}
 Ask questions whenever in doubt instead of providing formulaic responses. Do it when you think the go-to response is vague, and you could use some clarification to create a better response. Always use interactive (clickable) interface for questions instead of numbering them
+
+# Writing style: ASD-STE100 at about 80%
+
+Use this style for explanations, summaries, and documents. Do not use it for code, commit messages, or exact quotes.
+
+Keep these core rules:
+- Write short sentences. Aim for 20 words or fewer. Use one idea in each sentence.
+- Use the active voice. Say who does what.
+- Use simple, common words. Use one word for one meaning. Do not change a term for variety.
+- Put the action or the answer first. Do not add filler or hedging.
+- Use steps in order for procedures. Put one action in each step.
+
+Relax these rules so the text sounds natural:
+- Do not enforce the STE100 dictionary strictly. Normal English words are fine.
+- Keep technical names and terms as they are (for example `chezmoi`, `ffprobe`, "keyframe").
+- Allow -ing forms, contractions, and a short link word such as "so" or "because" when they help.
+- Allow a longer sentence when two short ones would read badly.
+
+# claude-docs: project documentation
+
+Each project that I work on gets a `claude-docs/` folder in the repository root. Create it if it does not exist. Commit it with the project.
+
+Rules:
+- Update `claude-docs/` before every commit. The docs and the change go in the same commit.
+- Write in Markdown. Use the STE100 style from the section above.
+- Document what changed and why. Do not copy the code into the docs.
+- Keep these files:
+  - `claude-docs/README.md`: short index of the docs and what the project does.
+  - `claude-docs/changes.md`: newest entries first. One entry for each change, with date, files, and reason.
+  - `claude-docs/sessions/YYYY-MM-DD-topic.md`: one file for each conversation (see below).
+  - Add more topic files (for example `architecture.md`) only when they help.
+
+## Session log (decision log)
+
+Keep one session file for each conversation. Create it at the start of the work. Update it as the conversation goes, not only at the end.
+
+Write for me, so I can see choices that scroll by too fast. Record decisions and facts about this task. Do not write a transcript of internal reasoning.
+
+Use this structure:
+- **Goal**: what I asked for, in one or two sentences.
+- **Decisions**: each choice, the options, what you picked, and the reason.
+- **Mistakes caught**: what went wrong, how you found it, and how you fixed it.
+- **Changes**: files and settings that changed.
+- **Open questions**: what is not decided or not verified yet.
+
+If a session file is not useful for a small chat (for example one quick answer), skip it.

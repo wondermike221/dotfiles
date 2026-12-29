@@ -2,13 +2,13 @@
 {
   "apiKeyHelper": "npx @ebay/claude-code-token@latest get_token",
   "env": {
-    "ANTHROPIC_MODEL": "claude-sonnet-5",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5",
-    "ANTHROPIC_SMALL_FAST_MODEL": "claude-sonnet-5",
+    "ANTHROPIC_MODEL": "{{ .claudeWork.sonnet }}",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "{{ .claudeWork.sonnet }}",
+    "ANTHROPIC_SMALL_FAST_MODEL": "{{ .claudeWork.sonnet }}",
     "ANTHROPIC_BASE_URL": "https://platformgateway2.vip.ebay.com/hubgptgatewaysvc/v1/anthropic",
     "CLAUDE_CODE_API_KEY_HELPER_TTL_MS": "360000000",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5"
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "{{ .claudeWork.sonnet }}"
   },
   "enabledPlugins": {
     "obsidian@obsidian-skills": true,
@@ -66,13 +66,13 @@
       }
     }
   },
-  "model": "claude-sonnet-5",
+  "model": "{{ .claudeWork.sonnet }}",
   "availableModels": [
-    "claude-sonnet-5[1m]",
-    "claude-sonnet-5",
-    "claude-opus-4-8[1m]",
-    "claude-opus-4-8",
-    "claude-opus-5"
+    "{{ .claudeWork.sonnet }}[1m]",
+    "{{ .claudeWork.sonnet }}"
+{{- range .claudeWork.extraModels }},
+    "{{ . }}"
+{{- end }}
   ],
   "tui": "fullscreen"
   {{- if eq .chezmoi.os "windows" -}}

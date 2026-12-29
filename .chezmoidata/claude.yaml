@@ -1,0 +1,10 @@
+# Claude model IDs for the WORK branch of dot_claude/settings.json.tmpl.
+# Work allows only some models. When they allow a new one, edit it here,
+# then run `chezmoi apply`. Available as .claudeWork.* in templates.
+claudeWork:
+  sonnet: claude-sonnet-5       # default model, subagents, small/fast model
+  # Extra entries for "availableModels". The sonnet IDs above are added automatically.
+  extraModels:
+    - claude-opus-4-8[1m]
+    - claude-opus-4-8
+    - claude-opus-5

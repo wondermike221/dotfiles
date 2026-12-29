@@ -2,6 +2,14 @@
 
 Newest first. Each entry has the date, the commit, what changed, and why.
 
+## 2026-12-29: restore GlazeWM monitor bindings
+
+- File: `dot_glzr/glazewm/config.yaml.tmpl`.
+- Workspaces 2 and up bind to monitor 1 again on the main personal machine. Workspace 1 stays on monitor 0.
+- Cause: commit `3d00ec6` (Mac prep) removed the `bind_to_monitor: 1` lines and kept only workspace 1.
+- The workspace block is now one loop over a list of names (about 56 lines became 8). Adding a workspace is one word.
+- Applied to the live config with `chezmoi apply`. Rendered output is identical to the old block.
+
 ## 2026-12-29: work models updated to 5.5 (claude.yaml)
 
 - File: `.chezmoidata/claude.yaml`.

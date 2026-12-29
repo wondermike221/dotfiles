@@ -15,7 +15,7 @@ Source: `dot_glzr/glazewm/config.yaml.tmpl`. Deployed to `~/.glzr/glazewm/config
 
 - Windows hide with `cloak`. Inner gap is 5 px. The top outer gap is 45 px on Windows (room for Zebar), 25 px on macOS, 5 px on Linux.
 - The cursor jumps when focus moves between monitors.
-- 14 workspaces: `1` to `9`, `0`, `;`, `obsidian`, `code`, and `spotify`. Workspace 1 binds to monitor 0 only on the main personal machine.
+- 14 workspaces: `1` to `9`, `0`, `;`, `obsidian`, `code`, and `spotify`. On the main personal machine (`GLAZEWM_MACHINE=main`, not work), workspace 1 binds to monitor 0 and all others bind to monitor 1.
 
 ### Keys (all use Alt)
 

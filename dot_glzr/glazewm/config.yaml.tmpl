@@ -119,23 +119,13 @@ window_behavior:
       shown_on_top: false
 
 workspaces:
-  - name: "1"
+{{- /* Main personal PC: workspace 1 on monitor 0, all others on monitor 1. */}}
+{{- range $name := list "1" "2" "3" "4" "5" "6" "7" "8" "9" "0" ";" "obsidian" "code" "spotify" }}
+  - name: {{ $name | quote }}
 {{- if $isMainPersonal }}
-    bind_to_monitor: 0
+    bind_to_monitor: {{ if eq $name "1" }}0{{ else }}1{{ end }}
 {{- end }}
-  - name: "2"
-  - name: "3"
-  - name: "4"
-  - name: "5"
-  - name: "6"
-  - name: "7"
-  - name: "8"
-  - name: "9"
-  - name: "0"
-  - name: ";"
-  - name: "obsidian"
-  - name: "code"
-  - name: "spotify"
+{{- end }}
 
 window_rules:
   - commands: ["ignore"]

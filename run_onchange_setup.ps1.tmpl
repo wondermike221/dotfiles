@@ -109,9 +109,10 @@ if ($nvimPath -and [Environment]::GetEnvironmentVariable("EDITOR", "User") -ne $
     [Environment]::SetEnvironmentVariable("EDITOR", $nvimPath, "User")
     Write-Host "  EDITOR=$nvimPath"
 }
-if ([Environment]::GetEnvironmentVariable("YAZI_CONFIG_HOME", "User") -ne "~\.config\yazi") {
-    [Environment]::SetEnvironmentVariable("YAZI_CONFIG_HOME", "~\.config\yazi", "User")
-    Write-Host "  YAZI_CONFIG_HOME=~\.config\yazi"
+$yaziConfigHome = "{{ .chezmoi.homeDir | replace "/" "\\" }}\.config\yazi"
+if ([Environment]::GetEnvironmentVariable("YAZI_CONFIG_HOME", "User") -ne $yaziConfigHome) {
+    [Environment]::SetEnvironmentVariable("YAZI_CONFIG_HOME", $yaziConfigHome, "User")
+    Write-Host "  YAZI_CONFIG_HOME=$yaziConfigHome"
 }
 
 Write-Host "==> neovim / lazyvim"

@@ -2,6 +2,13 @@
 
 Newest first. Each entry has the date, the commit, what changed, and why.
 
+## 2026-12-31: fix broken YAZI_CONFIG_HOME in setup script
+
+- File: `run_onchange_setup.ps1.tmpl`.
+- The script set the Windows User-scope `YAZI_CONFIG_HOME` env var to the literal string `~\.config\yazi`. Windows does not expand `~`, and this yazi build does not either, so yazi silently fell back to built-in defaults. No custom keymap, no plugins, no error.
+- Now builds the value from `{{ .chezmoi.homeDir }}` (forced to backslashes to match the known-working format) instead of a literal tilde.
+- Found while debugging why the `seek` and `vthumb` yazi plugins would not activate on a work machine. Fixed live by setting the User-scope var to the resolved path by hand first; this change makes the setup script produce that same correct value going forward.
+
 ## 2026-12-30: fix GlazeWM startup command for glazetiler
 
 - File: `dot_glzr/glazewm/config.yaml.tmpl`.

@@ -2,6 +2,14 @@
 
 Newest first. Each entry has the date, the commit, what changed, and why.
 
+## 2026-12-30: fix GlazeWM startup command for glazetiler
+
+- File: `dot_glzr/glazewm/config.yaml.tmpl`.
+- Startup command path now ends in `.exe`: `.../.cargo/bin/glazetiler.exe`.
+- Cause: GlazeWM's `shell-exec` needs the exact file path. It does not add `.exe` the way `cmd` does. The path without the extension does not match the real file, so the command failed at startup.
+- Found in `~/.glzr/glazewm/errors.log`: `Shell exec failed for '...glazetiler': program path is not valid.`
+- Not a chezmoi templating bug. The applied config already rendered `{{ .chezmoi.homeDir }}` correctly; only the source `.tmpl` file shows the raw template tag.
+
 ## 2026-12-29: restore GlazeWM monitor bindings
 
 - File: `dot_glzr/glazewm/config.yaml.tmpl`.

@@ -26,6 +26,8 @@
 | `T` `i` | `vthumb info` | Popup: container, streams, cover status, tool check. |
 | `T` `c` | `vthumb cover` | Show the embedded cover in mpv. |
 | `T` `f` | `vthumb frame` | Popup: brightness at sample times (finds black frames). |
+| `g` `r` | `revsearch` | Reverse image search with TinEye. |
+| `g` `R` | `revsearch menu` | Pick an engine from a menu. |
 
 ## seek plugin
 
@@ -105,3 +107,45 @@ Files in `AppData/Roaming/mpv/`:
 
 mpv is installed from winget as `mpv-player.mpv` (0.42 on 2026-12-29). The old Microsoft Store copy (0.36) was removed.
 GlazeWM ignores mpv windows.
+
+## revsearch (reverse image search)
+
+Files: `dot_config/revsearch/revsearch.ps1` (the logic), `dot_config/yazi/plugins/revsearch.yazi/main.lua` (Yazi key and menu).
+Windows only, because it uses pwsh and the Windows clipboard.
+
+### Use
+
+- `g` `r` opens TinEye and puts the hovered image on the clipboard. Press Ctrl+V on the page.
+- `g` `R` opens a menu of all engines. The menu keys come from each engine's `Menu` field.
+- From a shell: `pwsh -STA -File ~/.config/revsearch/revsearch.ps1 <engine> <image>`. `list` shows the engines.
+
+### Two modes
+
+1. **Auto-upload.** The script writes a temp HTML page that holds the image and posts it to the engine's upload form. The page opens in the default browser and submits itself. No manual upload.
+2. **Fallback.** The script opens the engine's home page and puts the **image** on the clipboard. Press Ctrl+V on the page. If the image copy fails, it copies the file path instead.
+
+Fallback is used when the engine has no upload form, when the file is over 15 MB, or with `-NoAuto`.
+A webp, avif, or heic image goes through `ffmpeg` to a temp png for the clipboard.
+
+### Engines: repo versus local file
+
+Only TinEye and Google Lens are in the repo. Michael chose to keep the other engines out of the public dotfiles.
+They live in `~/.config/revsearch/engines.local.psd1`. Chezmoi does not manage this file, so it is never committed or synced.
+
+- The script merges the local file over the built-in engines. An id that matches a built-in engine replaces it.
+- The file format is in the comment block at the top of `revsearch.ps1` (it uses `example.com` as a placeholder).
+- On a new machine, copy the local file by hand. Without it, only TinEye and Google Lens appear in the menu.
+- To turn off auto-upload for one engine, set `Auto = $false` in its entry. It then uses the fallback.
+
+### Status (2026-12-29)
+
+- Google Lens: a `curl` upload got a normal redirect to results.
+- TinEye: auto-upload does not work. `POST /search` returns 405 and the site has a bot check. TinEye uses the fallback (open site, image on clipboard, Ctrl+V). Tested by Michael in Yazi.
+- Notes on the local engines are in a comment inside the local file.
+
+### Notes
+
+- Temp pages hold a copy of the image. The script deletes `revsearch-*.html` files older than one hour.
+- Videos are not supported. Use a frame (`vthumb`) first.
+- The `-STA` flag is needed for the clipboard. The plugin passes it.
+- **Test pitfall:** my test runs put a generated test pattern on the clipboard and opened Lens with it. A search that shows a test pattern came from those tests, not from your file.

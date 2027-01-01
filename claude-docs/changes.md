@@ -17,6 +17,14 @@ Newest first. Each entry has the date, the commit, what changed, and why.
 - Found in `~/.glzr/glazewm/errors.log`: `Shell exec failed for '...glazetiler': program path is not valid.`
 - Not a chezmoi templating bug. The applied config already rendered `{{ .chezmoi.homeDir }}` correctly; only the source `.tmpl` file shows the raw template tag.
 
+## 2026-12-29: reverse image search plugin (revsearch)
+
+- Files: `dot_config/revsearch/revsearch.ps1`, `dot_config/yazi/plugins/revsearch.yazi/main.lua`, `dot_config/yazi/keymap.toml.tmpl`.
+- `g r` opens TinEye with the image on the clipboard (TinEye has no upload form, so no auto-upload). `g R` shows a menu. Only TinEye and Google are in the repo; other engines are in a local file that is not committed.
+- It auto-uploads through a temp HTML form where the site allows it. Otherwise it opens the site and puts the image on the clipboard.
+- Why: Michael wanted one key to reverse-search the hovered image without a manual upload.
+- Found in testing: TinEye auto-upload gives 405, so TinEye uses the clipboard fallback. Other engines untested in Yazi.
+
 ## 2026-12-29: restore GlazeWM monitor bindings
 
 - File: `dot_glzr/glazewm/config.yaml.tmpl`.

@@ -45,9 +45,10 @@ Details: [tools/autohotkey.md](tools/autohotkey.md).
 | Source | Role |
 |---|---|
 | `yazi/yazi.toml` | Yazi main config (a full copy of the defaults with edits). |
-| `yazi/keymap.toml.tmpl` | Yazi keys: `b` seek, `T` chords for vthumb. |
-| `yazi/plugins/seek.yazi/`, `yazi/plugins/vthumb.yazi/` | Yazi plugins. |
+| `yazi/keymap.toml.tmpl` | Yazi keys: `b` seek, `T` chords for vthumb, `g r` / `g R` reverse image search. |
+| `yazi/plugins/seek.yazi/`, `yazi/plugins/vthumb.yazi/`, `yazi/plugins/revsearch.yazi/` | Yazi plugins. |
 | `vthumb/vthumb.ps1`, `vthumb/pick.lua` | Video thumbnail tool and its mpv picker script. |
+| `revsearch/revsearch.ps1` | Reverse image search script (auto-upload or open site + image on clipboard). |
 | `windows-terminal/settings.json` | Canonical Windows Terminal settings (Win). |
 | `vimium-c/vimium_c.json` | Vimium C export. |
 | `karabiner/` | Karabiner-Elements config (Mac). |

@@ -34,4 +34,16 @@ desc = "Video: show embedded cover"
 on   = [ "T", "f" ]
 run  = "plugin vthumb frame"
 desc = "Video: brightness at sample timestamps (find black frames)"
+
+# Reverse image search (revsearch), under the g (goto) chord.
+# Plugin: ~/.config/yazi/plugins/revsearch.yazi   Script: ~/.config/revsearch/revsearch.ps1
+[[mgr.prepend_keymap]]
+on   = [ "g", "r" ]
+run  = "plugin revsearch"
+desc = "Reverse image search: TinEye (opens site, image on clipboard: Ctrl+V)"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "R" ]
+run  = "plugin revsearch menu"
+desc = "Reverse image search: pick an engine from a menu"
 {{- end }}

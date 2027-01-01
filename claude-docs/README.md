@@ -17,7 +17,7 @@ Source folder on the main PC: `C:\Users\micha\.local\share\chezmoi`.
 | [tools/shell.md](tools/shell.md) | PowerShell profile (and startup speed), Nushell, Bash, Zsh, Git. |
 | [tools/autohotkey.md](tools/autohotkey.md) | AutoHotkey scripts, Quick Capture, hotstrings, the Valheim tool. |
 | [tools/window-and-keyboard.md](tools/window-and-keyboard.md) | GlazeWM, Hammerspoon, Karabiner. |
-| [tools/yazi-and-video.md](tools/yazi-and-video.md) | Yazi, the vthumb thumbnail tool, the seek plugin, mpv. |
+| [tools/yazi-and-video.md](tools/yazi-and-video.md) | Yazi, the vthumb thumbnail tool, the seek plugin, reverse image search, mpv. |
 | [tools/claude-code.md](tools/claude-code.md) | Claude Code settings, CLAUDE.md, skills, model IDs. |
 | [tools/browser-and-other.md](tools/browser-and-other.md) | userChrome.css, Vimium C, Windows Terminal, Helix, winget export. |
 | [open-questions.md](open-questions.md) | Things that look odd or unfinished. Use it to plan cleanup. |

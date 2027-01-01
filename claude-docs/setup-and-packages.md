@@ -34,7 +34,7 @@ Example from 2026-12-28: `MoritzBunkus.MKVToolNix` and `mpv-player.mpv` joined `
 
 1. Make startup shortcuts for `~/.Autohotkey/start.bat` and GlazeWM.
 2. Set the `EDITOR` user variable to `nvim` if it is installed.
-3. Set the `YAZI_CONFIG_HOME` user variable. **Warning:** it writes the text `~\.config\yazi`, which probably conflicts with the correct Machine variable. See [open-questions.md](open-questions.md), item 2.
+3. Set the `YAZI_CONFIG_HOME` user variable to the full path of `~/.config/yazi` (for example `C:\Users\micha\.config\yazi`). An older version wrote the text `~\.config\yazi`, which broke Yazi. Fixed 2026-12-31.
 4. Clone `wondermike221/nvim-config` to `~/.config/nvim` and link `%LOCALAPPDATA%\nvim` to it.
 5. Disable the `diagtrack` service (uses `sudo`).
 

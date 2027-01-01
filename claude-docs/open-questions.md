@@ -9,7 +9,7 @@ Nothing here is changed yet. Each item says how sure I am.
    `config.yaml.tmpl` reads this variable when chezmoi renders it. On this PC it is a User variable with the value `main`, and the rendered config has `bind_to_monitor: 0`. *(Checked on 2026-12-29.)*
    No repo file sets it on Windows. Only the Mac files do (`dot_zshenv.tmpl`, `setup-work-machine.sh`).
    A new personal Windows PC would not get the monitor binding. Fix idea: set it in the Windows setup script, or use `.isWork` plus an OS check in the template.
-2. **`YAZI_CONFIG_HOME` conflict (likely bug, not yet triggered).** *(Checked on 2026-12-29.)*
+2. **`YAZI_CONFIG_HOME` conflict (FIXED 2026-12-31).** It triggered after a setup re-run and broke Yazi config. The script now writes the full path. *(Checked on 2026-12-29.)*
    - Machine scope holds the correct full path `C:\Users\micha\.config\yazi\`.
    - User scope is empty.
    - `run_onchange_setup.ps1.tmpl` compares the User value to the text `~\.config\yazi` and, if different, **writes that text at User scope**. Windows does not expand `~`, and User scope overrides Machine scope.

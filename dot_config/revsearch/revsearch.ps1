@@ -112,7 +112,22 @@ function Copy-ImageToClipboard([string]$file) {
     }
     try {
         $img = [System.Drawing.Image]::FromFile($src)
-        try { [System.Windows.Forms.Clipboard]::SetImage($img) } finally { $img.Dispose() }
+        try {
+            # Plain SetImage puts a 32-bit no-alpha bitmap on the clipboard. Browsers misread it
+            # (vertical purple stripes). Give them a PNG stream plus a 24-bit bitmap instead.
+            $bmp = New-Object System.Drawing.Bitmap($img.Width, $img.Height, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.Clear([System.Drawing.Color]::White)   # flatten transparency onto white
+            $g.DrawImage($img, 0, 0, $img.Width, $img.Height)
+            $g.Dispose()
+            $ms = New-Object System.IO.MemoryStream
+            $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)
+            $data = New-Object System.Windows.Forms.DataObject
+            $data.SetData('PNG', $ms)
+            $data.SetImage($bmp)
+            [System.Windows.Forms.Clipboard]::SetDataObject($data, $true)
+        }
+        finally { $img.Dispose() }
     }
     finally {
         if ($tmp) { Remove-Item $tmp -Force -ErrorAction SilentlyContinue }

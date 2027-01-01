@@ -149,3 +149,4 @@ They live in `~/.config/revsearch/engines.local.psd1`. Chezmoi does not manage t
 - Videos are not supported. Use a frame (`vthumb`) first.
 - The `-STA` flag is needed for the clipboard. The plugin passes it.
 - **Test pitfall:** my test runs put a generated test pattern on the clipboard and opened Lens with it. A search that shows a test pattern came from those tests, not from your file.
+- **LibreWolf canvas prompt:** LibreWolf adds noise to any image a page reads through a canvas (`privacy.resistFingerprinting`). A site that does this on paste or upload shows a scrambled image (colored vertical lines). Fix: allow canvas in the small permission window that appears in the address bar **during the upload**. Adding the site to `privacy.resistFingerprinting.exemptedDomains` did not help for Michael (2026-12-31).

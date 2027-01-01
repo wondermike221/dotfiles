@@ -2,6 +2,12 @@
 
 Newest first. Each entry has the date, the commit, what changed, and why.
 
+## 2026-12-31: revsearch clipboard format
+
+- File: `dot_config/revsearch/revsearch.ps1`.
+- The clipboard now gets a PNG stream and a 24-bit bitmap, not a 32-bit no-alpha bitmap. Some apps misread the old format. Transparent areas become white.
+- The scrambled image Michael saw in LibreWolf was the browser's canvas protection, not this bug. Kept the change because it is safer in other browsers. See the note in `tools/yazi-and-video.md`.
+
 ## 2026-12-31: fix broken YAZI_CONFIG_HOME in setup script
 
 - File: `run_onchange_setup.ps1.tmpl`.

@@ -9,7 +9,11 @@ Source: `dot_glzr/glazewm/config.yaml.tmpl`. Deployed to `~/.glzr/glazewm/config
 - On start it runs `zebar` (the status bar) and `~/.cargo/bin/glazetiler` (an extra tiler, installed with `cargo install --git`).
 - On shutdown it kills `zebar.exe`.
 - The `winget` package is `glzr-io.glazewm`. A startup shortcut is made by the setup script.
-- The external repo `glazewm-session-restore` (cloned to `~/repos/`) saves and restores window layouts. `run_onchange_deploy-glazewm-restore.ps1.tmpl` runs its `deploy.ps1`.
+- The external repo `glazewm-session-restore` (cloned to `~/repos/`) restores the workspace-to-monitor layout after monitor sleep or wake. Windows reports the monitors as disconnected for a moment, and GlazeWM then scrambles the workspaces. `run_onchange_deploy-glazewm-restore.ps1.tmpl` runs its `deploy.ps1`.
+  - It runs as the scheduled task `GlazeWM Session Restore` (starts at logon). The log is `~/.glzr/glazewm/restore.log`.
+  - Since 2027-01-01 the task has no window: `conhost --headless` starts `uv run --gui-script`. A tray icon shows that it runs. Right-click: Open log, Quit.
+  - Before that, `pwsh -WindowStyle Hidden` opened a blank Windows Terminal tab at logon. Closing the tab killed the daemon (exit code `0xC000013A`), and then wake scrambled the layout again.
+  - To check it is running: look for the tray icon, or `Get-Process pythonw`, or the last lines of the log.
 
 ### Look
 

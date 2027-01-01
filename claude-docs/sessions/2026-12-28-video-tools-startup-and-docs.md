@@ -47,3 +47,20 @@ See [../changes.md](../changes.md) for the commit list. Machine changes outside 
 - Should the `YAZI_CONFIG_HOME` block in the setup script be fixed? (open-questions item 2)
 - Should `claude-docs/` apply to the dotfiles repo as a project? This session decided yes, and added it to `.chezmoiignore`.
 - Does the work company enforce model settings? If so, the pinned model in `settings.json.tmpl` may be redundant.
+
+## Addendum 2026-12-29 to 2027-01-01 (same conversation)
+
+Follow-up work. Details are in [../changes.md](../changes.md).
+
+| Topic | Decision or finding |
+|---|---|
+| Reverse image search | Yazi `g r` / `g R`. TinEye and Google in the repo; other engines in a local-only file. TinEye and one local engine have no usable form upload, so they use paste. |
+| Scrambled pasted image | Not our bug. LibreWolf adds canvas noise. Kept a safer clipboard format anyway. |
+| `YAZI_CONFIG_HOME` | The setup-script bug fired after a package edit and broke all Yazi config. The remote already had a fix from Michael. Kept the remote version, dropped mine. |
+| `settings.json` drift | Line endings only (CRLF vs LF). Narrow fix: JSON is always LF in `.gitattributes`. |
+| GlazeWM wake bug | The restore daemon had died. Its task opened a visible tab that got closed. Now windowless with a tray icon. |
+
+Mistakes caught in this part:
+- I first wrote that the TinEye upload worked. Only `curl` was tested, and a real browser got 405. Lesson: test in the real browser before claiming it works.
+- A `sed` replacement turned a Windows path into garbage (`\U` became upper-case). I fixed it with a real edit.
+- I ran the deploy script with Windows PowerShell 5.1 by mistake. The script needs `pwsh`.

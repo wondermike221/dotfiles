@@ -2,6 +2,15 @@
 
 Newest first. Each entry has the date, the commit, what changed, and why.
 
+## 2027-01-01: GlazeWM restore daemon runs with no window, with a tray icon
+
+- Files: `run_onchange_deploy-glazewm-restore.ps1.tmpl` (version 2), and in the external repo `glazewm-session-restore` (commit `4a01944`): `glazewm-restore.py`, `deploy.ps1`.
+- The daemon had stopped on 2026-12-29. After that, every wake scrambled the workspaces again, and windows drew over workspace 1.
+- Cause of the stop: the logon task opened a blank Windows Terminal tab (`-WindowStyle Hidden` is ignored when Windows Terminal is the default terminal). Michael closed the tab, which killed the daemon.
+- Now the task runs `conhost --headless` with `uv run --gui-script`, so no window opens. The daemon adds a tray icon (status, Open log, Quit).
+- The version bump makes the deploy script run again on each machine at the next `chezmoi apply`. It pulls the new repo first.
+- Not checked: the work PC. The tray menu was not clicked in testing.
+
 ## 2026-12-31: JSON files always use LF
 
 - File: `.gitattributes`.

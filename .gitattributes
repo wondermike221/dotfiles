@@ -1,2 +1,6 @@
 *.sh text eol=lf
 *.sh.tmpl text eol=lf
+
+# JSON: always LF. Claude Code writes LF; CRLF made settings.json drift in chezmoi.
+*.json text eol=lf
+*.json.tmpl text eol=lf

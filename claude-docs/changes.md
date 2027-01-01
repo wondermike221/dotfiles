@@ -2,6 +2,14 @@
 
 Newest first. Each entry has the date, the commit, what changed, and why.
 
+## 2026-12-31: JSON files always use LF
+
+- File: `.gitattributes`.
+- Added `*.json text eol=lf` and `*.json.tmpl text eol=lf`.
+- Cause of the drift: this PC has `core.autocrlf=true`, so Git checked out CRLF files. Chezmoi rendered `settings.json` with CRLF. Claude Code writes LF, so `chezmoi status` showed the file as changed after each Claude Code save.
+- Re-checked out the tracked JSON files, then applied the five JSON targets. Only line endings changed in the live files.
+- Other file types still use CRLF here (see open-questions item 16).
+
 ## 2026-12-31: revsearch clipboard format
 
 - File: `dot_config/revsearch/revsearch.ps1`.

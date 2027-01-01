@@ -44,7 +44,7 @@ Nothing here is changed yet. Each item says how sure I am.
 
 14. **Alt keys belong to GlazeWM.** Add new global or app keys without `Alt`, or pause GlazeWM first (`Alt+Shift+p`).
 15. **Generated config.** After changing `.chezmoi.toml.tmpl`, run `chezmoi init`. Consider a note or a check script, because the failure message is confusing.
-16. **Line endings.** Git prints "LF will be replaced by CRLF" warnings on this PC. `.gitattributes` only covers shell scripts.
+16. **Line endings.** Git prints "LF will be replaced by CRLF" warnings on this PC. `.gitattributes` covers shell scripts and JSON (LF). Other types still get CRLF on this PC.
     PowerShell and Lua files are fine either way, but a wider rule would remove the noise.
 17. **Windows-only keys in a shared keymap.** `keymap.toml.tmpl` keeps the `vthumb` keys behind a Windows check. The `seek` key works on every OS.
 18. **Statusline.** `settings.json.tmpl` has a TODO for a Mac and Linux version of `statusline.ps1`. The script itself is not in this repo.
